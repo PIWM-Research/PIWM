@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PIWM 用“观察、预判、行动”建模顾客意图，比较主动导购和暂不介入的可能后果。浏览研究方法、互动案例和离线实验结果。">
+  <meta name="keywords" content="PIWM，主动导购，世界模型，意图建模，零售，AIDA，BDI">
+  <meta name="citation_title" content="See, Foresee, Act: Intent-Aware World Modeling for Proactive Retail Assistance">
+  <meta name="citation_author" content="Honghui Zhang">
+  <meta name="citation_author" content="Anna Min">
+  <meta name="citation_author" content="Chenmeinian Guo">
+  <meta name="citation_author" content="Yujia Zhang">
+  <meta name="citation_author" content="Zezhou Zhang">
+  <meta name="citation_author" content="Yichen Yu">
+  <meta name="citation_author" content="Guanyu Liu">
+  <meta name="citation_author" content="Yongming Qin">
+  <meta name="citation_author" content="Chongguo Song">
+  <meta name="citation_author" content="Mengyue Yang">
+  <meta name="citation_author" content="Lei Yu">
+  <meta name="citation_author" content="Tianyu Shi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2606.03371">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2606.03371">
+  <title>PIWM｜观察、预判、行动</title>
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <link rel="stylesheet" href="../assets/css/fixes.css">
+  <link rel="stylesheet" href="../assets/css/research.css">
+  <link rel="stylesheet" href="../assets/css/piwm-figure-zh.css">
+  <link rel="alternate" hreflang="en" href="../index.html">
+  <link rel="stylesheet" href="../assets/css/languages.css">
+  <script src="../assets/js/language-switch.js" defer></script>
+</head>
+<body class="research-page project-piwm">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="research-header">
+    <nav class="research-nav" aria-label="主导航">
+      <div class="project-switch" role="group" aria-label="研究项目及语言">
+        <a href="#top" aria-current="page">PIWM</a>
+        <a href="rosa/index.html">ROSA</a>
+        <a class="language-link" href="../index.html" lang="en" hreflang="en" rel="alternate">English</a>
+      </div>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="navLinks">目录</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">研究概览</a><a href="#method">研究方法</a><a href="#demo">交互演示</a><a href="#results">实验结果</a><a href="#citation">引用</a>
+      </div>
+    </nav>
+  </header>
+
+  <header class="hero" id="top">
+    <div class="wrap hero-inner">
+      <h1>观察、预判、行动：面向主动导购的意图感知世界建模</h1>
+      <div class="authors" id="authors"></div>
+      <div class="affiliation">米塔视界研究团队</div>
+      <div class="hero-actions" id="paper-links"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="teaser-section">
+      <div class="wrap">
+        <figure class="piwm-compare" aria-labelledby="compare-title">
+          <h2 class="compare-title" id="compare-title">顾客拿起两件商品，导购此时该做什么？</h2>
+          <div class="compare-grid">
+            <div class="compare-subject">
+              <div class="compare-buyer" role="img" aria-label="论文中的顾客手持两件商品，站在货架前"></div>
+              <p>决策前的视频片段</p>
+            </div>
+            <section class="compare-path" aria-label="直接决策">
+              <h3>直接决策</h3>
+              <p>模型从几帧画面推测顾客的需求，直接选择如何回应。</p>
+              <div class="compare-direct">现在上前帮忙吗？</div>
+            </section>
+            <section class="compare-path" aria-label="PIWM 决策">
+              <h3>PIWM 如何选择</h3>
+              <p class="compare-step"><strong>观察</strong>　记录可见行为，推断顾客当前状态。</p>
+              <p class="compare-step"><strong>预判</strong>　逐一考虑五种动作可能带来的变化。</p>
+              <dl class="compare-list" aria-label="候选动作与下一步结果示例">
+                <div><dt>问候</dt><dd>引起顾客注意</dd></div>
+                <div><dt>询问需求</dt><dd>弄清顾客的需求</dd></div>
+                <div><dt>提供信息</dt><dd>加深对商品的了解</dd></div>
+                <div><dt>推荐</dt><dd>缩小选择范围</dd></div>
+                <div><dt>暂不介入</dt><dd>顾客继续自主浏览</dd></div>
+              </dl>
+              <p class="compare-step"><strong>行动</strong>　比较各个动作的后果，再作选择。</p>
+            </section>
+          </div>
+          <figcaption>五种结果用于说明预测思路。每次都以同一组观察为起点，也把“暂不介入”作为可选动作。</figcaption>
+          <details>
+            <summary>对照英文原图</summary>
+            <img loading="lazy" src="../assets/images/direct-vs-piwm.png" alt="论文原图对比直接决策与观察、预判、行动流程；完整中文说明见上方。">
+          </details>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section soft" id="overview">
+      <div class="wrap narrow">
+        <div class="section-label">研究概览</div>
+        <h2>在顾客开口之前，怎样判断该不该上前帮忙？</h2>
+        <p class="lead">顾客比较商品、查看标签，或再次走到同一个货架前，既可能需要帮助，也可能想自己慢慢挑。现场能观察到的线索有限，PIWM 通过比较不同服务动作的可能后果来判断如何回应。</p>
+        <div class="metric-grid">
+          <div class="metric"><strong>63.65%</strong><span>比较候选动作后果后的端到端决策准确率</span></div>
+          <div class="metric"><strong>+18.27</strong><span>个百分点，同一组 509 个案例中相对直接决策的准确率增幅</span></div>
+          <div class="metric"><strong>5 种动作</strong><span>问候、询问需求、提供信息、推荐、暂不介入</span></div>
+          <div class="metric"><strong>单步预测</strong><span>针对当前决策，分别预测采取每种动作后的结果</span></div>
+        </div>
+      </div>
+      <div class="wrap overview-figure reveal">
+        <figure class="figure-card edge">
+          <img src="../assets/images/overview.png" alt="PIWM 研究框架，从观察行为、推断意图，到预判后果和比较服务动作">
+          <figcaption>图中“意图世界”区分直接观察到的行为与模型对顾客的推断。“交互世界”从同一顾客状态出发，比较每种服务动作的可能后果。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" id="method">
+      <div class="wrap">
+        <div class="section-label">研究方法</div>
+        <h2>观察、预判、行动</h2>
+        <p class="section-intro">三个步骤共用 Qwen2.5-VL-7B-Instruct 基座，通过 LoRA 适配。世界建模的核心在于预判：对于同一位顾客，给定不同的服务动作，预测其状态下一步会怎样变化。</p>
+        <div class="stage-grid">
+          <article class="stage see"><div class="stage-index">01</div><div class="stage-icon" aria-hidden="true">◉</div><h3>观察</h3><p>从决策前抽取的视频帧中提取可见行为，再推断顾客处于哪个 AIDA 阶段（注意、兴趣、欲望、行动），以及其信念、愿望与意图（BDI）。</p><span>由观察推断状态</span></article>
+          <article class="stage foresee"><div class="stage-index">02</div><div class="stage-icon" aria-hidden="true">◎</div><h3>预判</h3><p>从同一当前状态出发，依照标注标准预测每个候选动作的下一步结果、收益、风险及相对奖励。</p><span>由状态和动作预测后果</span></article>
+          <article class="stage act"><div class="stage-index">03</div><div class="stage-icon" aria-hidden="true">✓</div><h3>行动</h3><p>把每个动作和它的预期后果放在一起比较。选择时要兼顾顾客可能的需求、帮助带来的收益，以及打扰的风险，也可以保持安静。</p><span>比较后果，选择动作</span></article>
+        </div>
+        <figure class="figure-card reveal method-figure">
+          <img src="../assets/images/pipeline.png" alt="PIWM 流程示意，对照直接决策与根据预测后果比较候选动作的两条路径">
+          <figcaption>推理时，“观察”先给出当前状态，“预判”独立评估各个动作，“行动”根据这些预测作出选择。论文评估的是单个决策时刻，长期连续控制仍待研究。</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section demo-section" id="demo">
+      <div class="wrap">
+        <div class="section-label light">论文案例演示</div>
+        <h2>同一位顾客，五种服务选择</h2>
+        <p class="section-intro light-text">本演示重现 GuidanceSalesBench 的第 152 号标注案例。点击视频帧或候选动作，可以查看论文记录的行为与预期后果。演示使用已有标注，不涉及实时模型推理或实测干预效果。</p>
+        <div class="demo-shell reveal">
+          <div class="demo-header"><div><span class="live-dot"></span> 标注案例 152</div><span>参考标注（非模型输出）</span></div>
+          <div class="demo-grid">
+            <div class="observation-panel">
+              <div class="panel-tag teal">观察顾客行为</div>
+              <div class="frame-strip">
+                <button class="frame active" data-frame="0"><img src="../assets/images/example-t8.png" alt="决策前 8 秒，顾客站在零售终端前"><span>前 8 秒</span></button>
+                <button class="frame" data-frame="1"><img src="../assets/images/example-t4.png" alt="决策前 4 秒，顾客站在零售终端前"><span>前 4 秒</span></button>
+                <button class="frame" data-frame="2"><img src="../assets/images/example-t0.png" alt="作出决策时，顾客站在零售终端前"><span>决策时刻</span></button>
+              </div>
+              <p class="frame-caption" id="frame-caption">顾客仍停留在设备旁。</p>
+              <div class="state-card">
+                <div><span>AIDA 阶段</span><strong>兴趣</strong></div><div><span>信念</span><strong>可能有合适的选项</strong></div><div><span>愿望</span><strong>想比较后再选</strong></div><div><span>意图</span><strong>了解有哪些选择</strong></div>
+              </div>
+              <p class="caveat">上述意图依据行为线索推断，仍有不确定性。</p>
+            </div>
+            <div class="consequence-panel">
+              <div class="panel-tag violet">预判各候选动作</div>
+              <div class="action-tabs" role="tablist" aria-label="候选服务动作"></div>
+              <div class="consequence-card" aria-live="polite">
+                <div class="candidate-top"><span id="candidate-name">询问需求</span><span id="candidate-status">标注的最佳动作</span></div>
+                <div class="consequence-main"><span>预期变化</span><strong id="candidate-change">仍处于兴趣阶段，具体需求更清晰</strong></div>
+                <div class="consequence-details"><div><span>收益</span><strong id="candidate-benefit">弄清顾客想比较什么</strong></div><div><span>风险</span><strong id="candidate-risk">可能造成轻微打扰</strong></div></div>
+              </div>
+              <div class="act-decision"><span>行动：本案例的最佳动作标注</span><strong>询问需求</strong><p>比较五个候选动作的参考标注后，本案例将“询问需求”列为最佳选择。</p></div>
+            </div>
+          </div>
+          <div class="demo-note"><strong>标注说明</strong> 目标结果由专家依据规则标注。切换动作展示的是参考答案，没有调用 PIWM 生成预测，也没有模拟真实的顾客反应。</div>
+        </div>
+        <details class="source-figure"><summary>查看论文原图（英文）</summary><img src="../assets/images/annotated-example.png" alt="论文中的完整英文案例图，列有三帧观察、顾客状态、五种候选动作及其参考后果"></details>
+      </div>
+    </section>
+
+    <section class="section soft" id="results">
+      <div class="wrap">
+        <div class="section-label">实验结果</div>
+        <h2>在测试集上，先预测后果提升了决策准确率</h2>
+        <p class="section-intro">数据来自公开论文。完整流程从稀疏视频帧开始，在 509 个留出案例上评估。</p>
+        <div class="result-tabs" role="tablist" aria-label="实验结果表">
+          <button class="result-tab active" data-result="full" role="tab">完整流程</button><button class="result-tab" data-result="components" role="tab">分项评估</button><button class="result-tab" data-result="ablations" role="tab">消融实验</button>
+        </div>
+        <div class="result-card" id="result-content"></div>
+        <div class="comparison-callout">
+          <div><span>直接决策</span><strong>45.38%</strong><div class="bar"><i style="--value:45.38%"></i></div></div>
+          <div class="versus">+93<br><small>个正确决策</small></div>
+          <div class="emphasis"><span>比较动作后果</span><strong>63.65%</strong><div class="bar"><i style="--value:63.65%"></i></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft" id="related">
+      <div class="wrap narrow">
+        <div class="section-label">相关研究</div>
+        <h2>ROSA</h2>
+        <p class="section-intro">ROSA 从连续的观察中推断顾客状态，并研究验证器的反馈能否改善服务动作选择，以及给定动作后的结果预测。</p>
+        <div class="hero-actions"><a class="button primary" href="rosa/index.html">查看 ROSA 研究</a></div>
+      </div>
+    </section>
+
+    <section class="section" id="citation">
+      <div class="wrap narrow">
+        <div class="section-label">引用</div><h2>BibTeX</h2>
+        <p class="section-intro">如在研究中使用 PIWM，可引用以下论文。</p>
+        <div class="bib-wrap"><button class="copy-button" type="button">复制 BibTeX</button><pre id="bibtex">@misc{zhang2026piwm,
+  title  = {See, Foresee, Act: Intent-Aware World Modeling for Proactive Retail Assistance},
+  author = {Zhang, Honghui and Min, Anna and Guo, Chenmeinian and Zhang, Yujia and Zhang, Zezhou and Yu, Yichen and Liu, Guanyu and Qin, Yongming and Song, Chongguo and Yang, Mengyue and Yu, Lei and Shi, Tianyu},
+  year         = {2026},
+  eprint       = {2606.03371},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CL},
+  doi          = {10.48550/arXiv.2606.03371}
+}</pre></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="research-footer">
+    <div class="research-footer-inner">
+      <div><strong>PIWM</strong><p>《观察、预判、行动》研究项目中文页。</p></div>
+      <a class="button light" href="rosa/index.html">查看 ROSA 研究</a>
+      <p class="attribution">设计参考 <a href="https://interactwm.github.io/ActWorld/">ActWorld</a>，页面结构改编自 <a href="https://github.com/eliahuhorwitz/Academic-project-page-template">Academic Project Page Template</a> （CC BY-SA 4.0）。本页根据原项目网页译为简体中文。</p>
+    </div>
+  </footer>
+  <button class="to-top" type="button" aria-label="返回顶部">↑</button>
+  <script src="../assets/js/config.js"></script><script src="site.js"></script>
+</body>
+</html>
